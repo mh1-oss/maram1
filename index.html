@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>آسف يا مرام 🥺</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #ffe6eb;
+            color: #4a4a4a;
+            text-align: center;
+            padding: 20px;
+            margin: 0;
+        }
+        .container {
+            max-width: 600px;
+            background: white;
+            margin: 50px auto;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            border: 2px solid #ffb6c1;
+        }
+        h1 {
+            color: #ff4d6d;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+        }
+        .cat-gif {
+            width: 80%;
+            max-width: 300px;
+            border-radius: 15px;
+            margin: 20px 0;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+        }
+        .audio-player {
+            margin: 20px 0;
+            width: 100%;
+        }
+        .btn {
+            background-color: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: bold;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .btn:hover {
+            background-color: #c9184a;
+            transform: scale(1.05);
+        }
+        .hearts {
+            font-size: 1.5rem;
+            color: #ff4d6d;
+            margin-top: 15px;
+        }
+
+        /* ستايل المنبثقة الجديدة المرتبة */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .modal-box {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            max-width: 400px;
+            width: 85%;
+            text-align: center;
+            border: 3px solid #ff4d6d;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            animation: popUp 0.3s ease-out;
+        }
+        @keyframes popUp {
+            from { transform: scale(0.7); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        .modal-box p {
+            font-size: 1.3rem;
+            color: #4a4a4a;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        .modal-cat {
+            width: 150px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+        .close-btn {
+            background-color: #2ec4b6;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            font-size: 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+        .close-btn:hover {
+            background-color: #0cb0a0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>مرام الغالية.. سامحيني 🥺💔</h1>
+        
+        <!-- بزونة لطيفة تعتذر -->
+        <img class="cat-gif" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3Z0cmVwbXN6N3M0NXpndXo0bW90M292b3ptY29idm94b3g3ZHZ2OCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/c76IJLufpNwSULPk77/giphy.gif" alt="بزونة زعلانة">
+        
+        <p>والله العظيم جنت نايم وما حسيت على الموبايل من راسلتيني.. مو قصدي أتأخر عليج أو أهملج وطير النومة من عيني الندم هسه 😭.</p>
+        
+        <p>اسمعي هالأغنية السويتها ألج خصيصاً وصممتها حتى تصالحيني 👇:</p>
+
+        <!-- مشغل الأغنية -->
+        <div class="audio-player">
+            <audio controls style="width: 100%;">
+                <source src="apology-song.mp3" type="audio/mpeg">
+                متصفحك لا يدعم تشغيل الصوت، بس الأغنية دزيتها الج بالخاص!
+            </audio>
+        </div>
+
+        <!-- الزر اللي يشغل المنبثقة المرتبة -->
+        <button class="btn" onclick="showModal()">مرام.. صافية اللبن؟ 🥛</button>
+
+        <div class="hearts">🐾 ❤️ 🐾 ❤️ 🐾</div>
+    </div>
+
+    <!-- المنبثقة الجميلة المخصصة -->
+    <div class="modal-overlay" id="customModal">
+        <div class="modal-box">
+            <!-- بزونة فرحانة مالت الصلح -->
+            <img class="modal-cat" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbW00eDV6ZndpOHR4ZXBvYnZ3MG9idmptZ3Y1am9scXgzdnBtN3ZyeSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/K1tgb1IUeBOgw/giphy.gif" alt="بزونة فرحانة">
+            <p>فدوة لـ گلبج الطيب.. أدري بيج متوقفيها وياية وزعلج ما يطول! 🥰❤️</p>
+            <button class="close-btn" onclick="hideModal()">يدوم الحنان ونموت عالبزازين 🐾</button>
+        </div>
+    </div>
+
+    <script>
+        function showModal() {
+            document.getElementById('customModal').style.display = 'flex';
+        }
+
+        function hideModal() {
+            document.getElementById('customModal').style.display = 'none';
+        }
+    </script>
+
+</body>
+</html>
